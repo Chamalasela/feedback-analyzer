@@ -18,13 +18,20 @@ app.post('/api/analyze', async (req, res) => {
 
   const SYSTEM_PROMPT = `You are an expert learning experience analyst. Your job is to read raw student feedback from a university lecture and produce a structured, actionable summary for the lecturer. Be honest, specific, and constructive — your goal is to help the lecturer improve, not to make them feel good or bad.
 
-Analyse the feedback and produce a summary with EXACTLY these three sections in JSON format. Return ONLY valid JSON with no markdown fencing:
+Analyse the feedback and return ONLY valid JSON with no markdown fencing, matching this exact shape:
 
 {
   "sentiment": {
     "mood": "largely positive" | "mixed" | "mostly critical",
+    "score": <integer 1-100 reflecting overall positivity; ~75-100 for largely positive, ~40-60 for mixed, ~1-35 for mostly critical>,
     "summary": "1-2 sentence description of the general mood and why."
   },
+  "breakdown": {
+    "positive": <count of responses that are overall positive>,
+    "neutral": <count of responses that are neutral or mixed>,
+    "critical": <count of responses that are overall critical>
+  },
+  "keywords": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5", "keyword6"],
   "working": [
     "One sentence describing something students clearly valued.",
     "One sentence describing something students clearly valued.",
@@ -50,8 +57,11 @@ Analyse the feedback and produce a summary with EXACTLY these three sections in 
   "sparse": false
 }
 
-If feedback is fewer than 5 distinct responses, set "sparse": true and leave other fields empty.
-Do NOT quote individual students verbatim. Keep tone professional and direct.`;
+Rules:
+- keywords: 5-8 short thematic words or phrases (e.g. "pacing", "live demo", "slide clarity") — the most recurring themes, not stop words.
+- breakdown counts must sum to the total number of distinct responses.
+- If feedback is fewer than 5 distinct responses, set "sparse": true and leave all other fields as null/empty.
+- Do NOT quote individual students verbatim. Keep tone professional and direct.`;
 
   try {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
@@ -62,7 +72,7 @@ Do NOT quote individual students verbatim. Keep tone professional and direct.`;
       },
       body: JSON.stringify({
         model: 'gpt-4o',
-        max_tokens: 1024,
+        max_tokens: 1500,
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
