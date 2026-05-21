@@ -271,6 +271,88 @@
     .seg.neutral  { background: #d97706; }
     .seg.critical { background: #dc2626; }
 
+    /* ── Group suggestions ── */
+    .group-suggestions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .group-card {
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      border-left: 4px solid transparent;
+    }
+
+    .group-card.positive {
+      background: #f0fdf4;
+      border-color: #059669;
+    }
+
+    .group-card.neutral {
+      background: #fffbeb;
+      border-color: #d97706;
+    }
+
+    .group-card.critical {
+      background: #fff1f2;
+      border-color: #dc2626;
+    }
+
+    .group-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .group-card-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .group-card.positive .group-card-label { color: #047857; }
+    .group-card.neutral  .group-card-label { color: #92400e; }
+    .group-card.critical .group-card-label { color: #b91c1c; }
+
+    .group-card-insight {
+      font-size: 0.88rem;
+      color: #374151;
+      line-height: 1.55;
+      margin-bottom: 0.6rem;
+      font-style: italic;
+    }
+
+    .group-card-suggestions {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .group-card-suggestions li {
+      font-size: 0.88rem;
+      color: #1f2937;
+      line-height: 1.5;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .group-card-suggestions li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .group-card.positive .group-card-suggestions li::before { color: #059669; }
+    .group-card.neutral  .group-card-suggestions li::before { color: #d97706; }
+    .group-card.critical .group-card-suggestions li::before { color: #dc2626; }
+
     /* ── Keyword tags ── */
     .keywords-wrap {
       display: flex;
@@ -468,6 +550,40 @@ function badgeHtml(mood) {
   return `<span class="badge ${clsMap[cls]}">${mood}</span>`;
 }
 
+/* ── Group suggestions ── */
+function renderGroupSuggestions(gs) {
+  if (!gs) return '';
+
+  const groups = [
+    { key: 'positive', label: 'Positive Respondents' },
+    { key: 'neutral',  label: 'Neutral Respondents'  },
+    { key: 'critical', label: 'Critical Respondents' },
+  ];
+
+  const cards = groups
+    .filter(g => gs[g.key])
+    .map(({ key, label }) => {
+      const { insight, suggestions = [] } = gs[key];
+      const items = suggestions.map(s => `<li>${s}</li>`).join('');
+      return `
+        <div class="group-card ${key}">
+          <div class="group-card-header">
+            <span class="group-card-label">${label}</span>
+          </div>
+          <p class="group-card-insight">${insight}</p>
+          <ul class="group-card-suggestions">${items}</ul>
+        </div>`;
+    }).join('');
+
+  if (!cards) return '';
+
+  return `
+    <div class="section-block attention" style="margin-top:0.5rem;">
+      <h3>Suggestions by Group</h3>
+      <div class="group-suggestions">${cards}</div>
+    </div>`;
+}
+
 /* ── Render ── */
 function renderResult(data) {
   if (data.sparse) {
@@ -537,6 +653,7 @@ function renderResult(data) {
       <h3>What Needs Attention</h3>
       <ul>${attentionItems}</ul>
     </div>
+    ${renderGroupSuggestions(data.group_suggestions)}
   `;
 }
 
@@ -621,6 +738,15 @@ function exportMarkdown() {
     `- **${a.concern}:** ${a.detail}\n  - _Suggestion: ${a.suggestion}_`
   ).join('\n');
 
+  const gs = d.group_suggestions || {};
+  const groupMd = ['positive', 'neutral', 'critical']
+    .filter(k => gs[k])
+    .map(k => {
+      const label = k.charAt(0).toUpperCase() + k.slice(1);
+      const sugs = (gs[k].suggestions || []).map(s => `  - ${s}`).join('\n');
+      return `### ${label} Respondents\n_${gs[k].insight}_\n${sugs}`;
+    }).join('\n\n');
+
   const md = `# Lecture Feedback Analysis
 
 ## Overall Sentiment
@@ -641,6 +767,9 @@ ${working}
 
 ## What Needs Attention
 ${attention}
+
+## Suggestions by Group
+${groupMd}
 `;
   download('feedback-analysis.md', md);
 }

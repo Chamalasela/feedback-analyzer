@@ -54,12 +54,36 @@ Analyse the feedback and return ONLY valid JSON with no markdown fencing, matchi
       "suggestion": "One concrete actionable suggestion for before the next session."
     }
   ],
+  "group_suggestions": {
+    "positive": {
+      "insight": "One sentence describing what this group responded well to and why they are engaged.",
+      "suggestions": [
+        "Concrete action to sustain or deepen engagement for this group.",
+        "Concrete action to sustain or deepen engagement for this group."
+      ]
+    },
+    "neutral": {
+      "insight": "One sentence describing what is keeping this group from being fully engaged.",
+      "suggestions": [
+        "Concrete action to move neutral students toward a more positive experience.",
+        "Concrete action to move neutral students toward a more positive experience."
+      ]
+    },
+    "critical": {
+      "insight": "One sentence capturing the core frustration shared by this group.",
+      "suggestions": [
+        "Concrete action to directly address the main pain point for this group.",
+        "Concrete action to directly address the main pain point for this group."
+      ]
+    }
+  },
   "sparse": false
 }
 
 Rules:
 - keywords: 5-8 short thematic words or phrases (e.g. "pacing", "live demo", "slide clarity") — the most recurring themes, not stop words.
 - breakdown counts must sum to the total number of distinct responses.
+- group_suggestions: omit a group's entry entirely if its breakdown count is 0.
 - If feedback is fewer than 5 distinct responses, set "sparse": true and leave all other fields as null/empty.
 - Do NOT quote individual students verbatim. Keep tone professional and direct.`;
 
@@ -72,7 +96,7 @@ Rules:
       },
       body: JSON.stringify({
         model: 'gpt-4o',
-        max_tokens: 1500,
+        max_tokens: 2000,
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
