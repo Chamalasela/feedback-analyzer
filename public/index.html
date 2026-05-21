@@ -20,8 +20,13 @@
       margin: 0 auto;
     }
 
+    /* ── Header ── */
     header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       margin-bottom: 2rem;
+      gap: 1rem;
     }
 
     header h1 {
@@ -36,6 +41,7 @@
       font-size: 0.95rem;
     }
 
+    /* ── Card ── */
     .card {
       background: #fff;
       border-radius: 12px;
@@ -53,42 +59,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-
-    .api-row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    input[type="password"], input[type="text"] {
-      flex: 1;
-      padding: 0.6rem 0.9rem;
-      border: 1.5px solid #ddd;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: #1a1a2e;
-      transition: border-color 0.2s;
-      background: #fafafa;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: #4f46e5;
-      background: #fff;
-    }
-
-    .toggle-btn {
-      padding: 0.6rem 0.8rem;
-      border: 1.5px solid #ddd;
-      border-radius: 8px;
-      background: #fafafa;
-      cursor: pointer;
-      font-size: 0.85rem;
-      color: #555;
-      transition: background 0.2s;
-    }
-
-    .toggle-btn:hover { background: #eee; }
 
     textarea {
       width: 100%;
@@ -117,6 +87,7 @@
       margin-top: 0.4rem;
     }
 
+    /* ── Buttons ── */
     .actions {
       display: flex;
       gap: 0.75rem;
@@ -151,16 +122,16 @@
 
     button.secondary:hover { background: #f0f0f0; }
 
-    /* Result area */
-    #result-area {
-      display: none;
-    }
+    /* ── Result header ── */
+    #result-area { display: none; }
 
     .result-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .result-header h2 {
@@ -168,6 +139,30 @@
       font-weight: 700;
     }
 
+    .export-btns {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.75rem;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      color: #444;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover { background: #f0f0f0; }
+
+    /* ── Sentiment badge ── */
     .badge {
       font-size: 0.78rem;
       padding: 0.25rem 0.65rem;
@@ -179,9 +174,55 @@
     .badge-mixed    { background: #fef3c7; color: #92400e; }
     .badge-critical { background: #fee2e2; color: #991b1b; }
 
-    .section-block {
-      margin-bottom: 1.25rem;
+    /* ── Sentiment meter ── */
+    .meter-wrap {
+      margin: 0.85rem 0 0.25rem;
     }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .meter-label {
+      font-size: 0.8rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .meter-score {
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .meter-score.positive { color: #047857; }
+    .meter-score.mixed    { color: #92400e; }
+    .meter-score.critical { color: #b91c1c; }
+
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0;
+      transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .meter-fill.positive { background: linear-gradient(90deg, #34d399, #059669); }
+    .meter-fill.mixed    { background: linear-gradient(90deg, #fbbf24, #d97706); }
+    .meter-fill.critical { background: linear-gradient(90deg, #f87171, #dc2626); }
+
+    /* ── Sections ── */
+    .section-block { margin-bottom: 1.25rem; }
 
     .section-block h3 {
       font-size: 0.82rem;
@@ -193,8 +234,8 @@
       border-bottom: 2px solid #e5e7eb;
     }
 
-    .section-block.sentiment h3  { border-color: #a5b4fc; color: #4338ca; }
-    .section-block.working  h3  { border-color: #6ee7b7; color: #047857; }
+    .section-block.sentiment h3 { border-color: #a5b4fc; color: #4338ca; }
+    .section-block.working  h3 { border-color: #6ee7b7; color: #047857; }
     .section-block.attention h3 { border-color: #fca5a5; color: #b91c1c; }
 
     .section-block p,
@@ -204,19 +245,11 @@
       color: #374151;
     }
 
-    .section-block ul {
-      padding-left: 1.25rem;
-    }
+    .section-block ul { padding-left: 1.25rem; }
+    .section-block li { margin-bottom: 0.4rem; }
+    .section-block li strong { color: #1a1a2e; }
 
-    .section-block li {
-      margin-bottom: 0.4rem;
-    }
-
-    .section-block li strong {
-      color: #1a1a2e;
-    }
-
-    /* Spinner */
+    /* ── Spinner ── */
     .spinner-wrap {
       display: none;
       align-items: center;
@@ -233,10 +266,12 @@
       border-top-color: #4f46e5;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* ── Error ── */
     .error-box {
       background: #fee2e2;
       border: 1.5px solid #fca5a5;
@@ -248,27 +283,47 @@
       margin-top: 0.75rem;
     }
 
-    .copy-btn {
-      font-size: 0.82rem;
-      padding: 0.3rem 0.7rem;
-      border: 1.5px solid #ddd;
-      border-radius: 6px;
-      background: #fff;
-      cursor: pointer;
-      color: #555;
-      transition: background 0.2s;
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      body { padding: 1.25rem 0.75rem; }
+
+      header { flex-direction: column; }
+      header h1 { font-size: 1.35rem; }
+
+      .card { padding: 1.1rem; }
+
+      textarea { min-height: 140px; font-size: 0.9rem; }
+
+      .actions { flex-direction: column; }
+      .actions button { width: 100%; text-align: center; }
+
+      .result-header { flex-direction: column; align-items: flex-start; }
+      .export-btns { width: 100%; }
+      .icon-btn { flex: 1; justify-content: center; }
+
+      .meter-score { font-size: 1.1rem; }
     }
-    .copy-btn:hover { background: #f0f0f0; }
+
+    /* ── Print styles ── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #e5e7eb; }
+      #input-card, .actions, .spinner-wrap, .error-box, .export-btns { display: none !important; }
+      #result-area { display: block !important; }
+      .meter-fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>Lecture Feedback Analyzer</h1>
-    <p>Paste raw student feedback and get a structured, actionable summary for the lecturer.</p>
+    <div>
+      <h1>Lecture Feedback Analyzer</h1>
+      <p>Paste raw student feedback and get a structured, actionable summary for the lecturer.</p>
+    </div>
   </header>
 
-  <div class="card">
+  <div class="card" id="input-card">
     <label for="feedback-input">Raw Student Feedback</label>
     <textarea
       id="feedback-input"
@@ -293,29 +348,34 @@
   <div id="result-area" class="card" style="margin-top:1.5rem;">
     <div class="result-header">
       <h2>Analysis Summary</h2>
-      <button class="copy-btn" onclick="copyResult()">Copy as text</button>
+      <div class="export-btns">
+        <button class="icon-btn" onclick="exportMarkdown()">&#11015; Markdown</button>
+        <button class="icon-btn" onclick="exportPDF()">&#128438; Print / PDF</button>
+      </div>
     </div>
     <div id="result-content"></div>
   </div>
 </div>
 
 <script>
+let lastData = null;
 
+/* ── Response counter ── */
 function countResponses(text) {
   if (!text.trim()) return 0;
-  // Split on blank lines or numbered patterns like "1." "2."
   const byBlank = text.split(/\n\s*\n/).filter(s => s.trim().length > 10);
   const bySingle = text.split(/\n/).filter(s => s.trim().length > 15);
   return Math.max(byBlank.length, Math.min(bySingle.length, byBlank.length * 3));
 }
 
-document.getElementById('feedback-input').addEventListener('input', function() {
+document.getElementById('feedback-input').addEventListener('input', function () {
   const n = countResponses(this.value);
   const hint = document.getElementById('count-hint');
   hint.textContent = `~${n} response${n !== 1 ? 's' : ''} detected`;
   hint.style.color = n < 5 ? '#b45309' : '#6b7280';
 });
 
+/* ── Error helpers ── */
 function showError(msg) {
   const box = document.getElementById('error-box');
   box.textContent = msg;
@@ -326,15 +386,21 @@ function hideError() {
   document.getElementById('error-box').style.display = 'none';
 }
 
-function moodBadge(mood) {
-  if (!mood) return '';
-  const m = mood.toLowerCase();
-  let cls = 'badge-mixed', label = mood;
-  if (m.includes('positive')) cls = 'badge-positive';
-  else if (m.includes('critical')) cls = 'badge-critical';
-  return `<span class="badge ${cls}">${label}</span>`;
+/* ── Sentiment helpers ── */
+function moodMeta(mood) {
+  const m = (mood || '').toLowerCase();
+  if (m.includes('positive')) return { cls: 'positive', score: 82 };
+  if (m.includes('critical')) return { cls: 'critical', score: 18 };
+  return { cls: 'mixed', score: 50 };
 }
 
+function badgeHtml(mood) {
+  const { cls } = moodMeta(mood);
+  const clsMap = { positive: 'badge-positive', mixed: 'badge-mixed', critical: 'badge-critical' };
+  return `<span class="badge ${clsMap[cls]}">${mood}</span>`;
+}
+
+/* ── Render ── */
 function renderResult(data) {
   if (data.sparse) {
     return `<div class="section-block sentiment">
@@ -343,21 +409,28 @@ function renderResult(data) {
     </div>`;
   }
 
-  const workingItems = (data.working || []).map(w => `<li>${w}</li>`).join('');
-  const attentionItems = (data.attention || []).map(a => `
-    <li><strong>${a.concern}:</strong> ${a.detail} <em>Suggestion: ${a.suggestion}</em></li>
-  `).join('');
+  const mood = data.sentiment?.mood || '';
+  const { cls, score } = moodMeta(mood);
 
-  // Update badge in header
-  const header = document.querySelector('.result-header');
-  const existingBadge = header.querySelector('.badge');
-  if (existingBadge) existingBadge.remove();
-  header.insertAdjacentHTML('beforeend', moodBadge(data.sentiment?.mood));
+  const workingItems = (data.working || []).map(w => `<li>${w}</li>`).join('');
+  const attentionItems = (data.attention || []).map(a =>
+    `<li><strong>${a.concern}:</strong> ${a.detail} <em>Suggestion: ${a.suggestion}</em></li>`
+  ).join('');
 
   return `
     <div class="section-block sentiment">
       <h3>Overall Sentiment</h3>
-      <p>${data.sentiment?.summary || ''}</p>
+      ${badgeHtml(mood)}
+      <div class="meter-wrap">
+        <div class="meter-header">
+          <span class="meter-label">Sentiment score</span>
+          <span class="meter-score ${cls}" id="meter-score-val">0</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill ${cls}" id="meter-fill" data-score="${score}"></div>
+        </div>
+      </div>
+      <p style="margin-top:0.75rem;">${data.sentiment?.summary || ''}</p>
     </div>
     <div class="section-block working">
       <h3>What's Working</h3>
@@ -370,10 +443,28 @@ function renderResult(data) {
   `;
 }
 
+function animateMeter(score) {
+  const fill = document.getElementById('meter-fill');
+  const val  = document.getElementById('meter-score-val');
+  if (!fill || !val) return;
+
+  requestAnimationFrame(() => {
+    fill.style.width = score + '%';
+  });
+
+  let current = 0;
+  const step = score / 40;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, score);
+    val.textContent = Math.round(current);
+    if (current >= score) clearInterval(timer);
+  }, 18);
+}
+
+/* ── Analyze ── */
 async function analyze() {
   hideError();
   const feedback = document.getElementById('feedback-input').value.trim();
-
   if (!feedback) { showError('Please paste some student feedback before analyzing.'); return; }
 
   const btn = document.getElementById('analyze-btn');
@@ -390,14 +481,17 @@ async function analyze() {
     });
 
     const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || `Server error ${resp.status}`);
 
-    if (!resp.ok) {
-      throw new Error(data.error || `Server error ${resp.status}`);
-    }
-
+    lastData = data;
     document.getElementById('result-content').innerHTML = renderResult(data);
     document.getElementById('result-area').style.display = 'block';
     document.getElementById('result-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    if (!data.sparse) {
+      const { score } = moodMeta(data.sentiment?.mood);
+      setTimeout(() => animateMeter(score), 200);
+    }
 
   } catch (e) {
     showError(e.message || 'Something went wrong. Try again.');
@@ -407,20 +501,56 @@ async function analyze() {
   }
 }
 
-function copyResult() {
-  const el = document.getElementById('result-content');
-  const text = el.innerText;
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.querySelector('.copy-btn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy as text', 1800);
-  });
+/* ── Export: Markdown ── */
+function exportMarkdown() {
+  if (!lastData) return;
+  const d = lastData;
+
+  if (d.sparse) {
+    download('feedback-analysis.md', '# Lecture Feedback Analysis\n\n_Insufficient data (fewer than 5 responses)._');
+    return;
+  }
+
+  const { score } = moodMeta(d.sentiment?.mood);
+  const working = (d.working || []).map(w => `- ${w}`).join('\n');
+  const attention = (d.attention || []).map(a =>
+    `- **${a.concern}:** ${a.detail}\n  - _Suggestion: ${a.suggestion}_`
+  ).join('\n');
+
+  const md = `# Lecture Feedback Analysis
+
+## Overall Sentiment
+**Mood:** ${d.sentiment?.mood} (score: ${score}/100)
+
+${d.sentiment?.summary}
+
+## What's Working
+${working}
+
+## What Needs Attention
+${attention}
+`;
+  download('feedback-analysis.md', md);
 }
 
+function download(filename, text) {
+  const a = document.createElement('a');
+  a.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(text);
+  a.download = filename;
+  a.click();
+}
+
+/* ── Export: PDF ── */
+function exportPDF() {
+  window.print();
+}
+
+/* ── Utility ── */
 function clearAll() {
   document.getElementById('feedback-input').value = '';
   document.getElementById('count-hint').textContent = '0 responses detected';
   document.getElementById('result-area').style.display = 'none';
+  lastData = null;
   hideError();
 }
 
